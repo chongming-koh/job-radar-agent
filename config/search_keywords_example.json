@@ -1,0 +1,30 @@
+{
+  "_note": "FOR SERPER (Google Search API) USE ONLY. The app ships config/search_keywords_example.json (queries for a made-up engineering manager in Singapore) and copies it to config/search_keywords.json, which is kept out of git, the first time it needs it. Your own queries are in config/search_keywords.json. Edit them in the app (Search settings tab, Google searches box; saving there puts them all in one group) or in that file. These queries use Google search syntax -- quoted phrases, OR operators, and the place appended as plain text. They are NOT suitable for career site search boxes. For the plain phrases used by JobSpy and MyCareersFuture, see jobspy_search_terms and mycareersfuture_search_terms in config/discovery_settings.json. Each group below is only a heading for your own reading; every query in every group is run.",
+  "title_anchored": {
+    "description": "Exact job titles. Highest precision.",
+    "queries": [
+      "\"Engineering Manager\" Singapore",
+      "\"Senior Engineering Manager\" Singapore",
+      "\"Software Engineering Manager\" Singapore",
+      "\"Platform Engineering Manager\" Singapore",
+      "\"Head of Engineering\" Singapore",
+      "\"Director of Engineering\" Singapore"
+    ]
+  },
+  "domain_anchored": {
+    "description": "Domain words with a leadership signal. A wider net than the exact titles.",
+    "queries": [
+      "\"engineering manager\" \"platform\" OR \"infrastructure\" Singapore",
+      "\"engineering manager\" \"logistics\" OR \"supply chain\" Singapore",
+      "\"head of engineering\" \"SaaS\" OR \"startup\" Singapore"
+    ]
+  },
+  "employer_targeted": {
+    "description": "Employers from the Tier 1 list in profile/employer_tiers.md.",
+    "queries": [
+      "Grab \"engineering manager\" Singapore",
+      "Shopee \"engineering manager\" Singapore",
+      "GovTech \"engineering manager\" Singapore"
+    ]
+  }
+}

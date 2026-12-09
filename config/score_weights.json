@@ -1,0 +1,12 @@
+{
+  "block_a_role_fit": 0.30,
+  "block_b_seniority_scope": 0.20,
+  "block_c_employer_quality": 0.20,
+  "block_d_compensation": 0.10,
+  "block_e_growth_potential": 0.10,
+  "block_f_urgency": 0.10,
+  "_note_evaluation_batch_size": "How many job roles are sent to the LLM in a single API call. Higher = fewer calls and lower cost (the long candidate-profile prompt is sent once per batch, not once per role), but each call is slower and heavier, and if the model truncates its reply the roles at the tail of that batch fail (the rest are unaffected). The output token budget scales as 2048 x batch_size, so very large batches need a model with a large output limit. Typical range 5-20. Falls back to 5 if this key is removed.",
+  "evaluation_batch_size": 30,
+  "_note_evaluation_max_concurrency": "How many of those batch API calls Agent 1 sends to the LLM at the same time. Higher = a large file finishes sooner, but more simultaneous requests to OpenRouter (rate limits). Falls back to 10 if this key is removed.",
+  "evaluation_max_concurrency": 10
+}

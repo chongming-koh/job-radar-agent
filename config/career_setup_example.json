@@ -1,0 +1,13 @@
+{
+  "_note": "Example only. Your own setup is saved in config/career_setup.json (kept out of git) when you press Save on the app's Career setup tab. You can also copy this file to config/career_setup.json and edit it. Leave current_industry empty unless you are changing career.",
+  "target_industry": "software engineering",
+  "current_industry": "",
+  "target_roles": [
+    "Engineering Manager",
+    "Senior Engineering Manager",
+    "Head of Engineering"
+  ],
+  "target_seniority": "Currently Senior Engineering Manager. Target Senior Manager to Director. Staff Engineer at a large tech firm is about Senior Manager at a startup. Want to lead 10+ engineers.",
+  "current_pay": "SGD 60,000 a year",
+  "expected_pay": "SGD 80,000 to 85,000 a year"
+}

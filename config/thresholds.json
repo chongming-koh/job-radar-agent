@@ -1,0 +1,9 @@
+{
+  "must_apply": 8.0,
+  "strong_fit": 6.5,
+  "worth_considering": 5.0,
+  "low_priority": 3.5,
+  "top_n": 3,
+  "below_level_block_b_max": 4,
+  "_note_below_level_block_b_max": "The highest Block B (seniority) score a role may get when it is clearly below the lowest level you accept, as written in your target seniority on the Career setup tab."
+}

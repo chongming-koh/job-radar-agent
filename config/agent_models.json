@@ -1,0 +1,9 @@
+{
+  "_note": "Per-agent model selection (OpenRouter model names, see https://openrouter.ai/models). The orchestrator and Agents 1, 2 and 3 call tools, so their models must support tool calling. Can also be set in the app, on the Agent models tab.",
+  "orchestrator": "openai/gpt-6-luna",
+  "agent1_evaluation": "openai/gpt-6-luna",
+  "agent2_ranking": "openai/gpt-6-luna",
+  "agent3_outreach": "openai/gpt-6-luna",
+  "profile_drafter": "openai/gpt-6-luna",
+  "search_suggester": "openai/gpt-6-luna"
+}

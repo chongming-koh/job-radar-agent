@@ -1,0 +1,73 @@
+{
+  "notes": "Settings for the Group 1 discovery agent. The app ships config/discovery_settings_example.json (search terms for a made-up engineering manager in Singapore) and copies it to config/discovery_settings.json, which is kept out of git, the first time it needs it. Your own settings are in config/discovery_settings.json: edit that file to tune behaviour without changing code (the six term lists -- jobspy_search_terms, mycareersfuture_search_terms, relevance_keywords and the three title filter lists -- can also be edited in the app, on the Search settings tab). Title filter (all matched as whole words in the job title, case-insensitive; an empty list switches its part off): exclude_title_terms: a job whose title has any of these is dropped. conditional_exclude_title_terms: a job whose title has any of these is dropped, unless the title also has one of conditional_exclude_unless (leave that empty for no exceptions). Jobs whose location is known and outside Singapore are also dropped. dedup_window_days: a role found again within this many days counts as already-seen and is skipped; clearing jobs/seen.json resets the registry. relevance_keywords: a role is KEPT only if its title contains at least one of these words/phrases (matched as whole words, case-insensitive). This removes unrelated jobs (hotel, retail, etc.) that search engines pad results with. Add your own keywords to widen the net; remove some to tighten it. Leave the list empty [] to disable the relevance filter entirely. jobspy_search_terms: plain search phrases the JobSpy source sends to the jobspy_sites. jobspy_sites: which job sites JobSpy searches (default [\"indeed\"]). Glassdoor answered HTTP 403 and Google Jobs returned nothing on 2026-12-01, so both are off; add \"glassdoor\" or \"google\" to retry them. LinkedIn is never searched, even if listed. mycareersfuture_search_terms: search phrases for MyCareersFuture. For both, simple phrases work best (no quotes or OR operators). mycareersfuture_pages: how many results pages to pull per MyCareersFuture search term (results are newest-first, so more pages also reaches older postings); raise it to capture more, lower it for faster runs. One page is 100 roles and a term stops early once its results run out, so most terms need only a single request. mycareersfuture_max_details: safety cap on how many MyCareersFuture job descriptions are fetched per run. mycareersfuture_workers: how many of those description fetches run at once (default 6). MyCareersFuture is read through the government's public JSON API rather than a browser, so there is no browsing pattern to imitate and these fetches carry no delay; set this to 1 for strict one-at-a-time fetching. This concurrency applies to this source only -- every other source keeps its sequential, human-paced delays. max_enrich_fetches: how many roles per run get their full job description loaded via Playwright (applies to any role that came back with only a short snippet -- mostly Serper and JobSpy results). Each fetch takes ~7 seconds. Set to 0 to skip enrichment entirely. sources: per-source on/off switches -- set a name to false to skip fetching it on a normal (all-sources) run; a source is ON unless explicitly set to false. Valid names: serper, jobspy, mycareersfuture. fetch_workers: how many job sources are fetched in parallel (default 3). Each worker fetches one source at a time and picks up the next the moment a lane frees; fetching WITHIN a source stays sequential with its own delays, and because different sources are different sites no single site sees a higher request rate. With three sources, 3 runs them all at once; set 1 for one-at-a-time fetching.",
+  "sources": {
+    "_comment": "true = ON (fetch this source); false = OFF (skip it).",
+    "serper": true,
+    "jobspy": true,
+    "mycareersfuture": true
+  },
+  "dedup_window_days": 14,
+  "fetch_workers": 3,
+  "max_enrich_fetches": 100,
+  "mycareersfuture_pages": 2,
+  "mycareersfuture_max_details": 1000,
+  "mycareersfuture_workers": 6,
+  "jobspy_sites": [
+    "indeed"
+  ],
+  "jobspy_search_terms": [
+    "engineering manager",
+    "senior engineering manager",
+    "software engineering manager",
+    "platform engineering manager",
+    "head of engineering",
+    "director of engineering",
+    "engineering director"
+  ],
+  "mycareersfuture_search_terms": [
+    "engineering manager",
+    "senior engineering manager",
+    "software engineering manager",
+    "platform engineering manager",
+    "head of engineering",
+    "director of engineering",
+    "engineering director"
+  ],
+  "relevance_keywords": [
+    "engineering",
+    "software",
+    "platform",
+    "infrastructure",
+    "technology",
+    "technical",
+    "cto"
+  ],
+  "exclude_title_terms": [
+    "intern",
+    "internship",
+    "graduate programme",
+    "graduate program",
+    "fresh graduate",
+    "entry level",
+    "entry-level",
+    "contract",
+    "temp",
+    "temporary",
+    "freelance",
+    "fixed term",
+    "fixed-term"
+  ],
+  "conditional_exclude_title_terms": [
+    "software engineer",
+    "developer",
+    "data engineer",
+    "devops engineer",
+    "qa engineer",
+    "test engineer"
+  ],
+  "conditional_exclude_unless": [
+    "manager",
+    "head",
+    "director"
+  ]
+}

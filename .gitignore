@@ -1,0 +1,47 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Run outputs (created automatically on each run; personal job-search data)
+jobs/
+logs/
+
+# Tool caches
+.ruff_cache/
+.claude/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Personal candidate profile, CV and employer list (stay local; the blank *_dummy.md
+# templates and the made-up *_example.md files are committed)
+profile/candidate_profile.md
+profile/master_cv.md
+profile/employer_tiers.md
+profile/*.docx
+
+# Personal career setup and search terms (stay local; the *_example.json files are
+# committed, and the app copies the two search files from them on first use)
+config/career_setup.json
+config/discovery_settings.json
+config/search_keywords.json
+
+# Planning and debug docs (stay local)
+docs/
+
+# Unit tests (stay local)
+tests/
+
+# Local working notes (stay local)
+CLAUDE.md
+Agentic Design.txt
+readthis-to-refresh-how-it-works.md

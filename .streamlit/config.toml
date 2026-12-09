@@ -1,0 +1,25 @@
+# CareerBuddy theme: teal #386E72, aqua #95C5C8, peach #F0C0AA.
+[theme]
+base = "light"
+primaryColor = "#386E72"
+backgroundColor = "#F7FBFB"
+secondaryBackgroundColor = "#E3F0F1"
+textColor = "#1F3A3D"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#386E72"
+secondaryBackgroundColor = "#2F5E62"
+textColor = "#FFFFFF"
+
+# Local single-user tool: listen on this machine only, never on the network.
+[server]
+address = "127.0.0.1"
+# Never pause at startup to ask for an email address.
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
