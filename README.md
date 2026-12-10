@@ -32,8 +32,14 @@ the AI model.
 - **Python 3.12**
 - **[uv](https://docs.astral.sh/uv/getting-started/installation/)** (Python
   package manager)
-- **An OpenRouter API key** (required) for the AI models:
+- **An OpenRouter API key** (required). OpenRouter is one account that gives
+  you access to many AI models, so the agents can think and write. You top up
+  a small credit balance and pay only for what you use:
   https://openrouter.ai/keys
+- **A Serper API key** (optional, recommended). Serper lets the app run Google
+  searches for job postings. Without it the app still finds jobs on Indeed and
+  MyCareersFuture, but you miss what Google turns up. New accounts get free
+  search credits: https://serper.dev
 
 ### 2. Clone and install
 
@@ -57,7 +63,11 @@ Then open `.env` and set:
 
 ```
 OPENROUTER_API_KEY=your-key-here
+SERPER_API_KEY=your-key-here
 ```
+
+Paste each key after the `=` sign, with no quotes or spaces. You can leave
+`SERPER_API_KEY` empty and the app will skip Google search.
 
 ### 4. Start the app
 
